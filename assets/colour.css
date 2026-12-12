@@ -1,0 +1,106 @@
+/* Brand palette: meaningful colour by collection; content remains legible in every theme. */
+:root{
+ --collection-ink:#4931a1;
+ --collection-line:#b79af8;
+ --collection-surface:#f0e7ff;
+ --collection-pop:#8a52e3;
+ --collection-dark:#34205c;
+ --collection-fade:#e4d4ff;
+}
+[data-tone="greetings"]{
+ --collection-ink:#962543;--collection-line:#eb9cb8;--collection-surface:#ffe6ee;
+ --collection-pop:#e34e83;--collection-dark:#67203e;--collection-fade:#ffcbdc;
+}
+[data-tone="planning"]{
+ --collection-ink:#075e49;--collection-line:#78cdb0;--collection-surface:#d8f8ec;
+ --collection-pop:#19aa82;--collection-dark:#144e43;--collection-fade:#b5eed9;
+}
+[data-tone="printables"]{
+ --collection-ink:#794009;--collection-line:#e5b369;--collection-surface:#fff0cc;
+ --collection-pop:#dc831d;--collection-dark:#644018;--collection-fade:#ffdfa2;
+}
+[data-tone="wallpapers"]{
+ --collection-ink:#244397;--collection-line:#93b4f5;--collection-surface:#e1edff;
+ --collection-pop:#5378eb;--collection-dark:#233b79;--collection-fade:#c9ddff;
+}
+[data-tone="3d"]{
+ --collection-ink:#5e2997;--collection-line:#c19de9;--collection-surface:#f1e3ff;
+ --collection-pop:#994ce2;--collection-dark:#482270;--collection-fade:#e6ccff;
+}
+[data-tone="free"]{
+ --collection-ink:#24550d;--collection-line:#a9cc82;--collection-surface:#ecf7d9;
+ --collection-pop:#75a649;--collection-dark:#335820;--collection-fade:#d9f2b8;
+}
+
+body{
+ background:radial-gradient(ellipse at 4% 12%,#f6edff 0%,transparent 31rem),
+    radial-gradient(ellipse at 100% 27%,#edf8ff 0%,transparent 36rem),var(--paper);
+}
+.top:after,.footer:before{
+ content:"";display:block;height:3px;position:absolute;inset:auto 0 0;
+ background:linear-gradient(90deg,#7c49ea 0%,#a45bea 19%,#ed6090 39%,#fbb975 60%,#6fdbbe 79%,#6594ff 100%);
+}
+.top:after{height:2px;opacity:.7}
+.footer{position:relative;background:linear-gradient(120deg,#18152f,#292057 63%,#1f3653)}
+.footer:before{inset:0 0 auto}
+.hero{
+ background:
+ radial-gradient(ellipse at 86% 6%,#a24cc482 0%,transparent 54%),
+ radial-gradient(ellipse at 93% 82%,#2d7e9c78 0%,transparent 46%),
+ radial-gradient(ellipse at 62% 67%,#7656dc60 0%,transparent 54%),
+ linear-gradient(120deg,#211137 4%,#30205c 55%,#292052 80%,#203954);
+}
+.hero::after{
+ content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+ background:repeating-radial-gradient(circle at 84% 32%,transparent 0 75px,#e7d5ff0d 76px 77px,transparent 78px 96px);
+}
+.hero .hero-art{z-index:1}
+.hero h1 span{color:#e3bbff}
+@supports(background-clip:text){
+ .hero h1 span{background:linear-gradient(95deg,#eac3ff,#ffb5d0 43%,#ffd1a5 70%,#b1f6ea);background-clip:text;-webkit-background-clip:text;color:transparent}
+}
+.hero .overline{color:#f6c5fa}
+.hero .hero-art::before{border-color:#e5b5ff70;background:radial-gradient(ellipse at 40% 60%,#cb8afb64,#6ebcff25 36%,transparent 69%)}
+.hero-twinkle.one{background:#f6a4c7;box-shadow:0 0 14px #f6a4c7;border-color:#ffd3e8}
+.hero-twinkle.two{background:#ffe1a0;box-shadow:0 0 12px #ffe1a0;border-color:#fff0ca}
+.hero-twinkle.three{background:#91f3de;box-shadow:0 0 12px #91f3de;border-color:#baf9e9}
+.float.a{border-color:#f9d4a6;background:#ffe9c9}.float.b{border-color:#ddbefb;background:#f0ddff}.float.c{border-color:#9ceaca;background:#cff6e8}
+.category-grid .category{
+ color:var(--collection-ink);background:linear-gradient(140deg,var(--collection-surface),var(--collection-fade));
+ box-shadow:inset 0 0 0 1px var(--collection-line),inset 0 -4px var(--collection-line);
+}
+.category-grid .category:hover{box-shadow:inset 0 0 0 2px var(--collection-pop),inset 0 -4px var(--collection-pop)}
+.category-grid .category svg{width:38px;height:38px;background:#ffffffa8;padding:7px;border-radius:10px}
+.tile{border-top:3px solid var(--collection-pop)}
+.tile:hover{border-top-color:var(--collection-pop);border-inline-color:var(--collection-line)}
+.tile-media{background:linear-gradient(145deg,var(--collection-surface),var(--collection-fade))}
+.tile-cat,.story-tile .tag{
+ color:var(--collection-ink);background:var(--collection-surface);border-radius:100px;
+ display:inline-flex;align-items:center;width:fit-content;padding:2px 8px;line-height:1.55;
+}
+.filter-row button[data-tone]{color:var(--collection-ink);border-color:var(--collection-line);background:var(--collection-surface)}
+.filter-row button[data-tone]:hover{border-color:var(--collection-ink)}
+.filter-row button[data-tone][aria-pressed=true]{background:var(--collection-dark);border-color:var(--collection-dark);color:white}
+.detail[data-tone] .product-heading .overline,.product-heading[data-tone] .overline{
+ color:var(--collection-ink);background:var(--collection-surface);border-radius:100px;width:fit-content;padding:7px 11px
+}
+.detail .preview-stage{background:linear-gradient(145deg,var(--collection-surface),var(--collection-fade));border-color:var(--collection-line)}
+.detail .spec-preview{background:radial-gradient(ellipse at right top,var(--collection-dark),#18152f 80%);color:white}
+.detail .spec-preview .overline,.detail .spec-preview p{color:#f1eafa}
+.detail .spec-preview span:not(.overline){color:var(--collection-ink);background:var(--collection-surface)}
+.gallery-pills button[aria-pressed=true]{background:var(--collection-surface);color:var(--collection-ink);border-color:var(--collection-line)}
+.story-tile[data-tone]{
+ background:linear-gradient(160deg,#fff,var(--collection-surface));border-top:3px solid var(--collection-pop)
+}
+.story-tile[data-tone] .plain-link{color:var(--collection-ink)}
+.story[data-tone] .overline{width:fit-content;padding:6px 10px;border-radius:99px;background:var(--collection-surface);color:var(--collection-ink)}
+.callout{
+ background:radial-gradient(ellipse at 94% 25%,#d9f6c4 0%,transparent 56%),linear-gradient(118deg,#cefaeb,#e5fce8);
+ border:1px solid #8dcfb3
+}
+.callout .overline,.callout .button{color:#075e49}
+.callout .button{background:#fff;border-color:#5db596}
+.callout .button:hover{background:#dcf8ed}
+.support-grid aside{background:linear-gradient(140deg,#f4e5ff,#deedff)}
+@media(max-width:680px){.category-grid .category svg{width:30px;height:30px;padding:5px}.tile-cat{font-size:.75rem}.tile{border-top-width:2px}}
+@media(forced-colors:active){.hero h1 span{background:none;color:CanvasText}.top:after,.footer:before{display:none}}
