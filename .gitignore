@@ -1,0 +1,8 @@
+.DS_Store
+*.tmp
+shop-input.html
+capture.py
+.env
+.env.*
+swipewire-mail.php
+swipewire-rates.json
