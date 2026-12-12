@@ -1,0 +1,42 @@
+/* Storefront motion is finite and optional. The layout is static without JS. */
+.hero .float.a{--fan-angle:-13deg;--fan-enter:17px;--fan-delay:95ms}
+.hero .float.b{--fan-angle:1deg;--fan-enter:0px;--fan-delay:0ms}
+.hero .float.c{--fan-angle:13deg;--fan-enter:-19px;--fan-delay:185ms}
+.hero .float{transform:rotate(var(--fan-angle))}
+.hero-copy .hero-end{display:flex;flex-wrap:wrap;align-items:center;gap:.55rem .95rem;margin-top:18px}
+.hero-copy .hero-end .smallnote{margin:0}
+.motion-replay{min-height:44px;display:inline-flex;align-items:center;gap:6px;border:0;color:#e6ddff;background:transparent;padding:0 .1rem;font-weight:650;font-size:.88rem}
+.motion-replay:hover{text-decoration:underline;text-underline-offset:3px}
+.motion-replay svg{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.8}
+.hero-twinkle{pointer-events:none;position:absolute;width:9px;height:9px;border:1px solid #ddcdff;transform:rotate(45deg);opacity:.58;background:#c2ade680;box-shadow:0 0 14px #bca2ff9c}
+.hero-twinkle.one{top:16%;left:12%;--spark-delay:280ms}
+.hero-twinkle.two{top:18%;right:18%;width:7px;height:7px;--spark-delay:360ms}
+.hero-twinkle.three{bottom:13%;left:12%;width:7px;height:7px;--spark-delay:530ms}
+@media(prefers-reduced-motion:no-preference){
+ @keyframes sw-fan{
+  0%{transform:translate(var(--fan-enter),26px) rotate(0deg) scale(.94);opacity:.25}
+  72%{transform:translate(0,-2px) rotate(var(--fan-angle)) scale(1.015);opacity:1}
+  100%{transform:translate(0,0) rotate(var(--fan-angle)) scale(1);opacity:1}
+ }
+ @keyframes sw-copy{from{transform:translateY(10px);opacity:.64}to{transform:translateY(0);opacity:1}}
+ @keyframes sw-orbit{from{transform:translateX(10px) rotate(-24deg) scale(.93);opacity:.36}to{transform:translateX(0) rotate(-15deg) scale(1);opacity:1}}
+ @keyframes sw-spark{0%{transform:rotate(0) scale(.45);opacity:.1}50%{transform:rotate(45deg) scale(1.25);opacity:.95}100%{transform:rotate(45deg) scale(1);opacity:.58}}
+ @keyframes sw-inview{from{transform:translateY(11px);opacity:.72}to{transform:translateY(0);opacity:1}}
+ @keyframes sw-preview{from{transform:translateY(7px) scale(.993);opacity:.56}to{transform:translateY(0) scale(1);opacity:1}}
+ .hero[data-motion-active] .float{animation:sw-fan 780ms cubic-bezier(.2,.72,.2,1) var(--fan-delay) both}
+ .hero[data-motion-active] .hero-art::before{animation:sw-orbit 1000ms cubic-bezier(.28,.76,.27,1) both}
+ .hero[data-motion-active] .hero-copy h1{animation:sw-copy 560ms cubic-bezier(.22,.72,.25,1) both}
+ .hero[data-motion-active] .hero-copy .actions{animation:sw-copy 630ms cubic-bezier(.22,.72,.25,1) 90ms both}
+ .hero[data-motion-active] .hero-twinkle{animation:sw-spark 450ms ease-out var(--spark-delay) both}
+ [data-scroll-motion]{animation:sw-inview 460ms cubic-bezier(.25,.76,.28,1) both}
+ .gallery [data-panel]:not([hidden])>a img,.gallery [data-panel]:not([hidden])>.spec-preview{animation:sw-preview 270ms cubic-bezier(.22,.71,.21,1) both}
+ .button,.tile-media img,.tile,.story-tile{transition:transform .2s cubic-bezier(.23,.76,.25,1),box-shadow .2s ease,background-color .2s ease,border-color .2s ease}
+ .button:active{transform:scale(.982)}
+ @media(hover:hover) and (pointer:fine){
+  .button:hover,.tile:hover,.story-tile:hover{transform:translateY(-3px)}
+  .tile:hover .tile-media img{transform:scale(1.036)}
+  .hero .float:hover{transform:translateY(-5px) rotate(0deg)}
+ }
+}
+@media(prefers-reduced-motion:reduce){.motion-replay{display:none!important}}
+@media(max-width:680px){.hero-copy .hero-end{gap:.2rem .85rem;margin-top:12px}.hero-twinkle.three{display:none}}
